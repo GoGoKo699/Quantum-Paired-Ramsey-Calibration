@@ -1,0 +1,21 @@
+# Relation to earlier work
+
+## Ramsey spectroscopy and calibration
+
+[Hainzer et al., *Correlation Spectroscopy with Multiqubit-Enhanced Phase Estimation*, Phys. Rev. X **14**, 011033 (2024)](https://doi.org/10.1103/PhysRevX.14.011033) measure correlations of simultaneously probed qubits with a shared noisy oscillator. Averaging a shared uniform oscillator phase gives a cosine of the phase difference in the two-probe parity, with a prefactor equal to half the product of the contrasts. We use the same identity in the [least favorable model](../science/converse.md). The construction here uses successive shots on one qubit, a fixed unknown rotation, and independently chosen delays. Its score ratio works pointwise in the offset and phase, before any average over nuisance parameters.
+
+[Kimmel, Low and Yoder, *Robust calibration of a universal single-qubit gate set via robust phase estimation*, Phys. Rev. A **92**, 062315 (2015)](https://doi.org/10.1103/PhysRevA.92.062315) and their [erratum](https://doi.org/10.1103/PhysRevA.104.069901) analyze multiscale calibration from cosine and sine experiments with bounded additive errors. Our [learning bridge](../learning/ANCHOR_BRIDGE.md) uses the corrected version. The multiscale idea is inherited. A known pair of quadrature response functions is absent in the present interface. Private timing and paired difference scores recover an amplified cosine under an arbitrary shared offset and phase.
+
+[Shnaiderov et al., *Optimum Calibration of Qubit Detuning and Crosstalk*, version 5](https://arxiv.org/abs/2507.10661v5) optimize interrogation lengths and quadratures using Fisher information, including a single-quadrature comparison and experimental benchmarks. Their responses are sampled from a common fitted model. The minimax law here permits a different phase, offset and contrast in every acquisition pair and bounds the total native depth across every run.
+
+## Spectral learning with uncalibrated preparation and measurement
+
+[Helsen, Battistel and Terhal, *Spectral quantum tomography*, npj Quantum Information **5**, 74 (2019)](https://doi.org/10.1038/s41534-019-0189-0) extract channel eigenvalues from sums of exponentials whose coefficients incorporate fixed preparation and measurement effects. Their matrix-pencil method and our single-frequency recurrence share the finite-dimensional harmonic structure. Here first moments pooled across independently changing nuisance configurations may be constant for every interrogation length. The paired quadratic moment identity eliminates the need to pool a stable first-moment trace.
+
+[Xu, Liu and Chen, *SPAM-robust learnability of quantum dynamics*, version 1](https://arxiv.org/abs/2611.05561v1) study identifiable channel and generator properties with trusted single-qubit Clifford control. Their robust phase-estimation section uses suitable oscillatory signals obtained from the controlled dynamics. We study a smaller interface with one unknown rotation, forward repetitions and private timings, and allow the measurement configuration to change between pairs.
+
+## Related calibration projects
+
+- [Quantum-Temporal-Readout](https://github.com/GoGoKo699/Quantum-Temporal-Readout) and [Quantum-Reference-Free-Readout](https://github.com/GoGoKo699/Quantum-Reference-Free-Readout) recover a state Pauli expectation from detector outputs with unknown response, using trusted controls or paired reports. Their paired reports provide a useful precedent for private design choices under causal drift. The present output is an unknown gate angle, estimated from a harmonic recurrence across forward interrogation lengths.
+- [Quantum-Endpoint-Drift-Calibration](https://github.com/GoGoKo699/Quantum-Endpoint-Drift-Calibration) estimates the endpoint of a drifting signal using a specified Ramsey quadrature. Here the target rotation stays fixed and the measurement configuration can change between exposures.
+- [Anytime-Quantum-Estimation](https://github.com/GoGoKo699/Anytime-Quantum-Estimation) studies time-uniform guarantees for a coherent query interface. Here a hard total budget and finite maximum shot depth determine fixed-horizon squared risk in a destructive measurement interface.
