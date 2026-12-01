@@ -4,7 +4,7 @@ How long must a qubit's preparation and readout stay stable to identify its rota
 
 ## Calibrate with one qubit
 
-1. Choose an interrogation spacing from the current frequency interval. In each pair, independently draw two private interrogation lengths from $\{0,m,2m,3m,4m\}$.
+1. Choose an interrogation spacing from the current frequency interval. In each pair, independently draw two private interrogation lengths from $`\{0,m,2m,3m,4m\}`$.
 2. For each length, freshly prepare the qubit, repeat the native rotation, and record one binary report with the same readout setting.
 3. Use the two tagged reports to estimate products of adjacent Ramsey differences. Their recurrence gives the cosine of the amplified angle. Use shorter spacings to select the branch and longer spacings to refine the estimate.
 

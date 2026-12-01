@@ -30,11 +30,11 @@ The second equality uses the harmonic recurrence on the second shot alone. The m
 Set $`W_q=\begin{pmatrix}1&-q\\-q&1\end{pmatrix}`$. The first differences have the form $`-2A_\ell\sin(w/2)\sin(\phi_\ell+(i+1/2)w)`$. Writing $`\alpha_\ell=\phi_\ell+3w/2`$, the central sines are $`\sin\alpha_\ell`$ and $`q\sin\alpha_\ell+\sin w\cos\alpha_\ell`$. Substituting these gives the exact identity
 
 ```math
-\operatorname{tr}(W_q v_1 v_2^\mathsf{T})
+\mathrm{tr}(W_q v_1 v_2^\mathsf{T})
 =4A_1A_2\sin^2(w/2)\,\sin^2 w\,\cos(\phi_1-\phi_2).
 ```
 
-If $`\operatorname{dist}(w,\pi\mathbb Z)\ge\gamma`$, this trace is at least $`b'_{\gamma}a^2\kappa`$, with $`b'_{\gamma}=4\sin^2(\gamma/2)\sin^2\gamma`$. The same bound holds for the average of predictable mean matrices because the weight $`W_q`$ is fixed across the group. Its entries have total absolute sum at most four, so at least one entry of that average has magnitude at least $`b'_{\gamma}a^2\kappa/4`$.
+If $`\mathrm{dist}(w,\pi\mathbb Z)\ge\gamma`$, this trace is at least $`b'_{\gamma}a^2\kappa`$, with $`b'_{\gamma}=4\sin^2(\gamma/2)\sin^2\gamma`$. The same bound holds for the average of predictable mean matrices because the weight $`W_q`$ is fixed across the group. Its entries have total absolute sum at most four, so at least one entry of that average has magnitude at least $`b'_{\gamma}a^2\kappa/4`$.
 
 Form the sample averages $`\overline M`$ of $`xy^\mathsf{T}`$ and $`\overline N`$ of $`xz^\mathsf{T}`$. Pick the largest-magnitude entry of $`\overline M`$. If its magnitude is below $`b'_{\gamma}a^2\kappa/8`$, return the midpoint of the current angle interval. Otherwise use the ratio $`\overline N_{ij}/(2\overline M_{ij})`$ at that entry, project to the cosine image of the interval and invert. The processor needs no value of $`q`$ to choose the entry or apply the floor. Bounded martingale concentration and a union bound over the four centered entries of $`\overline M`$ control the floor failure. A second union bound applies to the four mean-zero entries of $`\overline N-2q\overline M`$, so it controls the numerator at the selected entry too. This gives a tail $`C\exp(-c_\gamma N a^4\kappa^2 m^2 u^2)`$ for angle error exceeding $`u`$ on the localized branch. Adjusting the constants in the [acquisition schedule](resource-frontier.md) and replacing each $`a^4`$ there by $`a^4\kappa^2`$ gives the stated upper bound under the same hard caps.
 
@@ -56,7 +56,7 @@ Now allow the second triple to depend on the first outcome and its timing, provi
 For a sufficient positive-denominator condition, assume on the localized branch that the two triples obey
 
 ```math
-|A_2-A_1|+A_1\operatorname{dist}_{2\pi}(\phi_2,\phi_1)
+|A_2-A_1|+A_1\mathrm{dist}_{2\pi}(\phi_2,\phi_1)
 \ \le\ \frac{b_\gamma}{16} A_1^2,
 \qquad b_\gamma=4\sin^2(\gamma/2)(1-\cos\gamma).
 ```
