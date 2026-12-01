@@ -18,15 +18,15 @@ The timing schedule can be set before data collection. At each positive level al
 
 ## Allocation under the two caps
 
-Choose $`\eta_\delta>0`$ sufficiently small, as specified below. If $`\eta_\delta a^4T<1`$, return the midpoint of $`\Theta_\delta`$ without spending queries. In this regime the target risk in the [main result](model.md#charged-resources-and-precision) is bounded below by a positive $`\delta`$-dependent constant. Otherwise choose the largest level $`L\ge0`$ with $`M=2^L\le\eta_\delta a^4T`$ such that the two spacings are feasible. Level zero is feasible for $`D\ge4`$ and uses one spacing. At levels $`L\ge1`$, feasibility means $`4(2^L+1)\le D`$. This choice gives
+Choose $`\eta_\delta>0`$ sufficiently small, as specified below. If $`\eta_\delta a^4T\lt 1`$, return the midpoint of $`\Theta_\delta`$ without spending queries. In this regime the target risk in the [main result](model.md#charged-resources-and-precision) is bounded below by a positive $`\delta`$-dependent constant. Otherwise choose the largest level $`L\ge0`$ with $`M=2^L\le\eta_\delta a^4T`$ such that the two spacings are feasible. Level zero is feasible for $`D\ge4`$ and uses one spacing. At levels $`L\ge1`$, feasibility means $`4(2^L+1)\le D`$. This choice gives
 
 ```math
 M=\Theta_\delta(\min\{D,a^4T\}),\qquad \lambda=\frac{a^4T}{M}\ge\frac{1}{\eta_\delta}.
 ```
 
-Indeed, failure to double $`M`$ means that $`2M>\eta_\delta a^4T`$ or that $`D<4(2M+1)\le12M`$. The upper comparison follows from the feasibility and budget inequalities.
+Indeed, failure to double $`M`$ means that $`2M>\eta_\delta a^4T`$ or that $`D\lt 4(2M+1)\le12M`$. The upper comparison follows from the feasibility and budget inequalities.
 
-For each nonterminal level $`0\le i<L`$, allocate to each spacing
+For each nonterminal level $`0\le i\lt L`$, allocate to each spacing
 
 ```math
 N_i=\left\lceil K_\delta a^{-4}\bigl[(L-i)+\log\lambda\bigr]\right\rceil
@@ -51,7 +51,7 @@ p_i=\lambda^{-1}2^{-3(L-i)}.
 If the first exclusion occurs at level $`i`$, every subsequent estimate still belongs to $`I_{i-1}`$, as does the truth. The squared error is at most $`C_\delta 2^{-2i}`$, with the same form at $`i=0`$ by the bounded total band. Summing over first exclusions costs at most
 
 ```math
-C_\delta\sum_{i<L}2^{-2i}\lambda^{-1}2^{-3(L-i)}
+C_\delta\sum_{i\lt L}2^{-2i}\lambda^{-1}2^{-3(L-i)}
 \ \le\ \frac{C_\delta}{\lambda M^2}.
 ```
 

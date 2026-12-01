@@ -1,0 +1,26 @@
+# Quantum Paired Ramsey Calibration
+
+> A single-qubit calibration protocol extracts a native rotation angle from privately randomized pairs of destructive Ramsey shots under causal preparation and readout drift.
+
+## Scientific account
+
+- [Overview](README.md): task, operational method, results, scope and reproduction routes.
+- [Model](science/model.md): latent state-preparation and measurement parameters, cost model and theorem scope.
+- [Paired recurrence](science/paired-invariant.md): first-difference scores, ratio invariant and local concentration.
+- [Resource law](science/resource-frontier.md): global phase-branch selection with a hard budget and capped depth.
+- [Converse](science/converse.md): minimax risk lower bound, one-shot nonidentifiability and minimum useful depth.
+- [Short depths](science/short-depth.md): minimum depth and depth-three risk near full visibility.
+- [Within-pair drift](science/within-pair-drift.md): precommitted phase discrepancy law and causal counterexamples.
+- [Related work](references/RELATED_WORK.md): experimental and mathematical precursors, and the differences in access.
+
+The target rotation is fixed. The preparation and readout can change between pairs. The model uses two fresh destructive shots and does not supply a calibrated second quadrature. Visibility is a lower bound, not a fitted calibration parameter. Cost is a deterministic worst-case bound on the sum of one plus each shot's interrogation length. Constants in the precision theorem can depend on the interior angle margin.
+
+## Learning
+
+- [Anchor](learning/ANCHOR.md): source and selected sections for robust phase estimation.
+- [Anchor bridge](learning/ANCHOR_BRIDGE.md): move from calibrated or bounded-error quadratures to the paired one-setting estimator.
+- [Milestones](learning/MILESTONES.md): 30 project-intrinsic questions, dependencies and understanding targets.
+
+## Verification
+
+- [Reproduction guide](verification/README.md): executable estimator, finite checks, assumptions and commands.
